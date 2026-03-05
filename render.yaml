@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: jazzle
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 2
+    envVars:
+      - key: DISCOGS_TOKEN
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
